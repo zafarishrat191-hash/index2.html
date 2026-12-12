@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ishrat | Python Developer at Bano Qabil</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#161f33',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-emerald-500 selection:text-white">
+
+    <!-- Background Decorative Gradients -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-emerald-500/10 dark:bg-emerald-500/15 blur-3xl"></div>
+        <div class="absolute top-1/3 -left-40 w-96 h-96 rounded-full bg-indigo-500/10 dark:bg-indigo-500/15 blur-3xl"></div>
+        <div class="absolute -bottom-40 right-1/4 w-96 h-96 rounded-full bg-emerald-500/10 dark:bg-emerald-500/10 blur-3xl"></div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-indigo-600 flex items-center justify-center text-white font-mono font-bold text-lg shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+                        &lt;I/&gt;
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">
+                        Ishrat<span class="text-emerald-500">.py</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-sm font-medium text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors">About</a>
+                    <a href="#skills" class="text-sm font-medium text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors">Skills</a>
+                    <a href="#projects" class="text-sm font-medium text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors">Projects</a>
+                    <a href="#experience" class="text-sm font-medium text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors">Journey</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Right Actions: Theme Toggle & Mobile Menu Button -->
+                <div class="flex items-center space-x-3">
+                    <!-- Dark/Light Mode Toggle -->
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all">
+                        <i id="theme-icon-sun" class="fa-solid fa-sun hidden text-amber-400"></i>
+                        <i id="theme-icon-moon" class="fa-solid fa-moon text-indigo-500"></i>
+                    </button>
+
+                    <!-- Hire/Contact CTA Desktop -->
+                    <a href="#contact" class="hidden sm:inline-flex items-center px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-md shadow-emerald-500/20 transition-all">
+                        Let's Talk
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+            <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Skills & Tech Stack</a>
+            <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Featured Projects</a>
+            <a href="#experience" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Experience & Education</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-emerald-600 dark:text-emerald-400 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Contact Me</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. HERO SECTION -->
+        <section id="home" class="relative pt-14 pb-20 md:pt-24 md:pb-32 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Hero Text Content -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <!-- Islamic Greeting & Status Badge -->
+                        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-sm font-medium">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                            <span>Assalam-o-Alaikum! Welcome to my portfolio</span>
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                            Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 via-teal-400 to-indigo-500">Ishrat</span>
+                            <span class="block text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-700 dark:text-slate-300 mt-2">
+                                Python Developer at <span class="text-emerald-600 dark:text-emerald-400 underline decoration-indigo-500/50 decoration-2 underline-offset-4">Bano Qabil</span>
+                            </span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Crafting scalable backend architectures, intelligent automation scripts, and data-driven web applications. Turning complex logic into clean, efficient, and reliable Python code.
+                        </p>
+
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#projects" class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-emerald-600 to-indigo-600 hover:from-emerald-500 hover:to-indigo-500 shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5">
+                                <span>View Projects</span>
+                                <i class="fa-solid fa-arrow-right text-sm"></i>
+                            </a>
+                            <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-slate-800 dark:text-white bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 shadow-sm flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5">
+                                <i class="fa-regular fa-envelope text-emerald-500"></i>
+                                <span>Contact Me</span>
+                            </a>
+                        </div>
+
+                        <!-- Quick Highlights -->
+                        <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-200 dark:border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+                            <div>
+                                <p class="text-2xl font-bold text-slate-900 dark:text-white font-mono">Python 3</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Core Specialty</p>
+                            </div>
+                            <div>
+                                <p class="text-2xl font-bold text-emerald-600 dark:text-emerald-400 font-mono">APIs & Web</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Django & FastAPI</p>
+                            </div>
+                            <div>
+                                <p class="text-2xl font-bold text-indigo-600 dark:text-indigo-400 font-mono">Bano Qabil</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Tech Fellow</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Interactive Code Terminal Card -->
+                    <div class="lg:col-span-5">
+                        <div class="relative mx-auto max-w-lg animate-float">
+                            <!-- Glow Effect -->
+                            <div class="absolute -inset-1 bg-gradient-to-r from-emerald-500 to-indigo-600 rounded-2xl blur opacity-25 dark:opacity-40"></div>
+                            
+                            <!-- Terminal Window -->
+                            <div class="relative rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden">
+                                <!-- Window Title Bar -->
+                                <div class="flex items-center justify-between px-4 py-3 bg-slate-800/90 border-b border-slate-700/80">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                        <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                        <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                    </div>
+                                    <span class="text-xs font-mono text-slate-400">ishrat_developer.py</span>
+                                    <span class="text-xs font-mono text-emerald-400">UTF-8</span>
+                                </div>
+                                
+                                <!-- Code Body -->
+                                <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-slate-300">
+<pre><code><span class="text-indigo-400">class</span> <span class="text-emerald-400 font-semibold">PythonDeveloper</span>:
+    <span class="text-indigo-400">def</span> <span class="text-sky-400">__init__</span>(<span class="text-amber-300">self</span>):
+        <span class="text-amber-300">self</span>.name = <span class="text-emerald-300">"Ishrat"</span>
+        <span class="text-amber-300">self</span>.role = <span class="text-emerald-300">"Python Developer"</span>
+        <span class="text-amber-300">self</span>.organization = <span class="text-emerald-300">"Bano Qabil"</span>
+        <span class="text-amber-300">self</span>.stack = [
+            <span class="text-emerald-300">"Python"</span>, <span class="text-emerald-300">"Django"</span>, 
+            <span class="text-emerald-300">"FastAPI"</span>, <span class="text-emerald-300">"SQL"</span>, <span class="text-emerald-300">"Pandas"</span>
+        ]
+
+    <span class="text-indigo-400">def</span> <span class="text-sky-400">solve_problem</span>(<span class="text-amber-300">self</span>, challenge):
+        <span class="text-slate-500"># Clean, scalable & automated</span>
+        <span class="text-indigo-400">return</span> <span class="text-emerald-300">f"Built solution for {challenge}"</span>
+
+dev = PythonDeveloper()
+<span class="text-sky-400">print</span>(dev.solve_problem(<span class="text-emerald-300">"Real-World Impact"</span>))</code></pre>
+                                </div>
+
+                                <!-- Terminal Output Footer -->
+                                <div class="px-5 py-3 bg-slate-950/90 border-t border-slate-800 font-mono text-xs flex items-center justify-between">
+                                    <span class="text-emerald-400">➜ ~ python3 ishrat_developer.py</span>
+                                    <span class="text-slate-400 animate-pulse">▋</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT ME SECTION -->
+        <section id="about" class="py-20 bg-white/60 dark:bg-slate-900/40 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-14">
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">01. About Me</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Passionate About Clean Backend & Smart Automation</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <!-- Left Narrative -->
+                    <div class="lg:col-span-7 space-y-5 text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
+                        <p>
+                            Assalam-o-Alaikum! I am <strong class="text-slate-900 dark:text-white font-semibold">Ishrat</strong>, a dedicated <strong class="text-emerald-600 dark:text-emerald-400 font-semibold">Python Developer at Bano Qabil</strong> with a deep enthusiasm for building robust server-side systems, automating repetitive workflows, and extracting actionable insights from data.
+                        </p>
+                        <p>
+                            My journey at <span class="text-indigo-600 dark:text-indigo-400 font-medium">Bano Qabil</span> has been a transformative experience—allowing me to sharpen my algorithmic thinking, collaborate on real-world software projects, and master modern Python ecosystems. Whether designing RESTful APIs with Django and FastAPI or processing large datasets with Pandas, I focus on writing maintainable code that solves genuine problems.
+                        </p>
+                        <p>
+                            Beyond coding, I am committed to continuous learning, contributing to developer communities, and empowering others through technology.
+                        </p>
+                    </div>
+
+                    <!-- Right Core Focus Cards -->
+                    <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/50 transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-server text-xl"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 dark:text-white mb-1">Backend Engineering</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Secure, scalable REST APIs and database architectures.</p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-500/50 transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-robot text-xl"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 dark:text-white mb-1">Task Automation</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">CLI tools, web scrapers, and workflow bots that save hours.</p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-500/50 transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-database text-xl"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 dark:text-white mb-1">Data Handling</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Data cleaning, ETL pipelines, and analytics with Pandas & SQL.</p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/50 transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-code-branch text-xl"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 dark:text-white mb-1">Bano Qabil Growth</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Hands-on collaborative development and modern best practices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SKILLS & TECH STACK SECTION -->
+        <section id="skills" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-14">
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">02. Technical Arsenal</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Skills & Tech Stack</h2>
+                    <p class="mt-3 text-slate-600 dark:text-slate-400">Technologies, frameworks, and tools I use to bring ideas to production.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Category 1: Languages -->
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm hover:shadow-xl hover:shadow-emerald-500/5 transition-all">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                <i class="fa-solid fa-code text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Languages</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Core programming & querying</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 flex items-center gap-2">
+                                <i class="fa-brands fa-python"></i> Python
+                            </span>
+                            <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-2">
+                                <i class="fa-solid fa-database text-indigo-400"></i> SQL
+                            </span>
+                            <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-2">
+                                <i class="fa-brands fa-html5 text-orange-500"></i> HTML5 / CSS3
+                            </span>
+                            <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-2">
+                                <i class="fa-brands fa-js text-amber-400"></i> JavaScript
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: Frameworks & Libraries -->
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 transition-all">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                                <i class="fa-solid fa-layer-group text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Frameworks & Libs</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Web backends & data science</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
+                                Django
+                            </span>
+                            <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                                Flask
+                            </span>
+                            <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                                FastAPI
+                            </span>
+                            <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                                Pandas
+                            </span>
+                            <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                                NumPy
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Category 3: Tools & Environment -->
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm hover:shadow-xl hover:shadow-emerald-500/5 transition-all">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center">
+                                <i class="fa-solid fa-toolbox text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Tools & DevOps</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Version control & deployment</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-2">
+                                <i class="fa-brands fa-git-alt text-orange-500"></i> Git
+                            </span>
+                            <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-2">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </span>
+                            <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-2">
+                                <i class="fa-brands fa-docker text-sky-500"></i> Docker
+                            </span>
+                            <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-2">
+                                <i class="fa-solid fa-terminal text-emerald-500"></i> Linux
+                            </span>
+                            <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-2">
+                                <i class="fa-solid fa-laptop-code text-indigo-400"></i> VS Code
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. FEATURED PROJECTS SECTION -->
+        <section id="projects" class="py-20 bg-white/60 dark:bg-slate-900/40 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">03. Portfolio Showcase</span>
+                        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Featured Python Projects</h2>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 max-w-md text-sm sm:text-base">
+                        A selection of backend APIs, full-stack web apps, and automation systems engineered with Python.
+                    </p>
+                </div>
+
+                <!-- Projects Grid (4 Cards) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                    <!-- Project 1 -->
+                    <article class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-2xl hover:border-emerald-500/40 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <!-- Visual Banner -->
+                            <div class="h-44 bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 p-6 flex flex-col justify-between relative overflow-hidden">
+                                <div class="flex justify-between items-center z-10">
+                                    <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Data & Automation</span>
+                                    <i class="fa-solid fa-chart-line text-2xl text-emerald-400/80"></i>
+                                </div>
+                                <div class="z-10">
+                                    <p class="font-mono text-xs text-slate-400">pipeline_etl.py • Real-time Metrics</p>
+                                    <h3 class="text-xl font-bold text-white mt-1 group-hover:text-emerald-400 transition-colors">Automated Data Scraper & Analytics Dashboard</h3>
+                                </div>
+                                <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-emerald-500/10 blur-xl"></div>
+                            </div>
+
+                            <!-- Card Content -->
+                            <div class="p-6 space-y-4">
+                                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                                    An automated multi-source web scraping pipeline that collects, cleans, and structures market pricing data using Python and Pandas, serving interactive visual insights through a Flask web dashboard.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400">Python</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400">Pandas</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Flask</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">BeautifulSoup</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Footer Actions -->
+                        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/40 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+                            <button onclick="openProjectModal('Automated Data Scraper & Analytics Dashboard', 'Built an end-to-end automated data collection and reporting system. Scheduled Python workers scrape structured data, validate anomalies with Pandas/NumPy, store historical snapshots in SQL, and render interactive trend charts in Flask.')" class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1.5">
+                                <span>Case Study</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </button>
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5">
+                                <i class="fa-brands fa-github"></i>
+                                <span>Source Code</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-2xl hover:border-indigo-500/40 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <!-- Visual Banner -->
+                            <div class="h-44 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-6 flex flex-col justify-between relative overflow-hidden">
+                                <div class="flex justify-between items-center z-10">
+                                    <span class="px-3 py-1 rounded-full text-xs font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">RESTful API</span>
+                                    <i class="fa-solid fa-graduation-cap text-2xl text-indigo-400/80"></i>
+                                </div>
+                                <div class="z-10">
+                                    <p class="font-mono text-xs text-slate-400">FastAPI • JWT Auth • OpenAPI</p>
+                                    <h3 class="text-xl font-bold text-white mt-1 group-hover:text-indigo-400 transition-colors">Student Management System API</h3>
+                                </div>
+                                <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-indigo-500/10 blur-xl"></div>
+                            </div>
+
+                            <!-- Card Content -->
+                            <div class="p-6 space-y-4">
+                                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                                    A high-performance REST API designed for academic institutions to manage student enrollments, attendance tracking, course grading, and role-based authentication with automatic Swagger documentation.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400">FastAPI</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400">SQLAlchemy</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">PostgreSQL</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Docker</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Footer Actions -->
+                        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/40 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+                            <button onclick="openProjectModal('Student Management System API', 'Inspired by modern academy workflows, this FastAPI backend features OAuth2/JWT role-based permissions for Admins, Instructors, and Students, Pydantic data validation, async SQL queries, and containerized deployment via Docker.')" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1.5">
+                                <span>Case Study</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </button>
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5">
+                                <i class="fa-brands fa-github"></i>
+                                <span>Source Code</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-2xl hover:border-emerald-500/40 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <!-- Visual Banner -->
+                            <div class="h-44 bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 p-6 flex flex-col justify-between relative overflow-hidden">
+                                <div class="flex justify-between items-center z-10">
+                                    <span class="px-3 py-1 rounded-full text-xs font-mono bg-teal-500/20 text-teal-300 border border-teal-500/30">Full-Stack Backend</span>
+                                    <i class="fa-solid fa-cart-shopping text-2xl text-teal-400/80"></i>
+                                </div>
+                                <div class="z-10">
+                                    <p class="font-mono text-xs text-slate-400">Django • DRF • Inventory Engine</p>
+                                    <h3 class="text-xl font-bold text-white mt-1 group-hover:text-teal-400 transition-colors">E-Commerce Backend with Django</h3>
+                                </div>
+                                <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-teal-500/10 blur-xl"></div>
+                            </div>
+
+                            <!-- Card Content -->
+                            <div class="p-6 space-y-4">
+                                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                                    A complete e-commerce backend featuring product catalog filtering, persistent shopping cart logic, order lifecycle management, inventory stock tracking, and a custom Django Admin dashboard.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400">Django</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400">Django REST</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">SQLite / SQL</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">HTML/CSS</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Footer Actions -->
+                        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/40 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+                            <button onclick="openProjectModal('E-Commerce Backend with Django', 'Engineered a scalable online store architecture using Django ORM. Includes atomic transaction handling during checkout to prevent overselling, custom user profiles, search indexing, and REST endpoints ready for modern frontend clients.')" class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1.5">
+                                <span>Case Study</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </button>
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5">
+                                <i class="fa-brands fa-github"></i>
+                                <span>Source Code</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-2xl hover:border-indigo-500/40 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <!-- Visual Banner -->
+                            <div class="h-44 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 p-6 flex flex-col justify-between relative overflow-hidden">
+                                <div class="flex justify-between items-center z-10">
+                                    <span class="px-3 py-1 rounded-full text-xs font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">CLI & Productivity</span>
+                                    <i class="fa-solid fa-terminal text-2xl text-indigo-400/80"></i>
+                                </div>
+                                <div class="z-10">
+                                    <p class="font-mono text-xs text-slate-400">Python CLI • OS Automation • Linux</p>
+                                    <h3 class="text-xl font-bold text-white mt-1 group-hover:text-indigo-400 transition-colors">Task Automation CLI Tool</h3>
+                                </div>
+                                <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-indigo-500/10 blur-xl"></div>
+                            </div>
+
+                            <!-- Card Content -->
+                            <div class="p-6 space-y-4">
+                                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                                    A lightweight command-line utility built in Python to automate directory organization, batch file renaming, automated database backups, and scheduled system health email reports.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400">Python 3</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400">Argparse / Click</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Linux Cron</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Git</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Footer Actions -->
+                        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/40 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+                            <button onclick="openProjectModal('Task Automation CLI Tool', 'Developed a modular Python CLI suite that eliminates repetitive file-system and backup tasks. Supports YAML configuration profiles, structured logging, dry-run previews, and cross-platform execution on Linux and Windows.')" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1.5">
+                                <span>Case Study</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </button>
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5">
+                                <i class="fa-brands fa-github"></i>
+                                <span>Source Code</span>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. EXPERIENCE & EDUCATION SECTION -->
+        <section id="experience" class="py-20">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14">
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">04. Milestones</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Experience & Education</h2>
+                    <p class="mt-3 text-slate-600 dark:text-slate-400">My professional growth and technical training journey.</p>
+                </div>
+
+                <!-- Vertical Timeline -->
+                <div class="relative border-l-2 border-emerald-500/30 dark:border-emerald-500/40 ml-4 sm:ml-6 space-y-10">
+                    
+                    <!-- Timeline Item 1: Bano Qabil -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-slate-950"></span>
+                        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm hover:border-emerald-500/40 transition-colors">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                                    Present • Core Role
+                                </span>
+                                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Karachi, Pakistan</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Python Developer</h3>
+                            <p class="text-base font-medium text-indigo-600 dark:text-indigo-400 mb-3">Bano Qabil</p>
+                            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                                <li>Developing scalable Python backend applications, REST APIs, and automated scripts.</li>
+                                <li>Working with relational databases (SQL), data analysis libraries (Pandas, NumPy), and web frameworks (Django, Flask, FastAPI).</li>
+                                <li>Collaborating in agile team environments using Git, GitHub, and modern software engineering standards.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 2: Python & Backend Specialization -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-slate-950"></span>
+                        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm hover:border-indigo-500/40 transition-colors">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                                    Technical Training & Certification
+                                </span>
+                                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Bano Qabil IT Program</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Advanced Python Programming & Web Development</h3>
+                            <p class="text-base font-medium text-emerald-600 dark:text-emerald-400 mb-3">Bano Qabil Academy</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Completed intensive hands-on training covering Object-Oriented Programming (OOP), data structures, backend architecture with Django & Flask, API integration, and real-world capstone projects.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 3: Academic Foundation -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
+                        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                    Academic Foundation
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Computer Science & Software Fundamentals</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                                Built a strong analytical foundation in problem-solving, database management systems, web technologies, and software lifecycle principles.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTACT SECTION -->
+        <section id="contact" class="py-20 bg-white/60 dark:bg-slate-900/40 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-14">
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">05. Get In Touch</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Let's Build Something Great Together</h2>
+                    <p class="mt-3 text-slate-600 dark:text-slate-400">
+                        Have a Python project, backend opportunity, or collaboration idea? Feel free to reach out!
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 max-w-5xl mx-auto">
+                    
+                    <!-- Left Column: Direct Info & Socials -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-7 shadow-xl border border-slate-800">
+                            <h3 class="text-xl font-bold mb-2">Contact Information</h3>
+                            <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                                I'm always open to discussing Python development roles, freelance backend projects, and open-source collaborations.
+                            </p>
+
+                            <div class="space-y-4 text-sm">
+                                <div class="flex items-center space-x-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Email</p>
+                                        <a href="mailto:ishrat.dev@example.com" class="font-medium hover:text-emerald-400 transition-colors">ishrat.dev@example.com</a>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center space-x-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-building-columns"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Affiliation</p>
+                                        <p class="font-medium">Python Developer at Bano Qabil</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center space-x-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Location</p>
+                                        <p class="font-medium">Karachi, Pakistan</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Social Links -->
+                            <div class="mt-8 pt-6 border-t border-slate-800">
+                                <p class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">Connect With Me</p>
+                                <div class="flex items-center space-x-3">
+                                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-emerald-600 text-white flex items-center justify-center transition-colors">
+                                        <i class="fa-brands fa-github text-lg"></i>
+                                    </a>
+                                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-indigo-600 text-white flex items-center justify-center transition-colors">
+                                        <i class="fa-brands fa-linkedin-in text-lg"></i>
+                                    </a>
+                                    <a href="mailto:ishrat.dev@example.com" aria-label="Email" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-teal-600 text-white flex items-center justify-center transition-colors">
+                                        <i class="fa-solid fa-envelope text-lg"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Contact Form -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" novalidate class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Your Name</label>
+                                <input type="text" id="name" name="name" placeholder="Enter your full name" required
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all">
+                                <p id="name-error" class="hidden mt-1.5 text-xs text-rose-500">Please enter your name (at least 2 characters).</p>
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="you@example.com" required
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all">
+                                <p id="email-error" class="hidden mt-1.5 text-xs text-rose-500">Please enter a valid email address.</p>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+                                <textarea id="message" name="message" rows="4" placeholder="Tell me about your project or inquiry..." required
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all resize-none"></textarea>
+                                <p id="message-error" class="hidden mt-1.5 text-xs text-rose-500">Please enter a message (at least 10 characters).</p>
+                            </div>
+
+                            <button type="submit" id="submit-btn" class="w-full py-3.5 px-6 rounded-xl font-semibold text-white bg-gradient-to-r from-emerald-600 to-indigo-600 hover:from-emerald-500 hover:to-indigo-500 shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all">
+                                <span>Send Message</span>
+                                <i class="fa-solid fa-paper-plane text-sm"></i>
+                            </button>
+
+                            <!-- Form Feedback Message Box (Replaces alert) -->
+                            <div id="form-feedback" class="hidden rounded-xl p-4 text-sm font-medium flex items-start gap-3">
+                                <i id="feedback-icon" class="fa-solid fa-circle-check mt-0.5 text-lg"></i>
+                                <div>
+                                    <p id="feedback-title" class="font-bold"></p>
+                                    <p id="feedback-text" class="text-xs opacity-90 mt-0.5"></p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-2">
+                <span class="font-bold text-slate-900 dark:text-white">Ishrat<span class="text-emerald-500">.py</span></span>
+                <span class="text-slate-400">•</span>
+                <span class="text-sm text-slate-500 dark:text-slate-400">Python Developer at Bano Qabil</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+                &copy; <span id="current-year"></span> Ishrat. Crafted with Pythonic precision.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Custom Project Case Study Modal (Replaces alert) -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl transform transition-all">
+            <div class="flex items-start justify-between gap-4 mb-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Architecture Overview</span>
+                    <h3 id="modal-title" class="text-xl font-bold text-slate-900 dark:text-white mt-1">Project Title</h3>
+                </div>
+                <button onclick="closeProjectModal()" aria-label="Close Modal" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-rose-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p id="modal-description" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                Project details go here.
+            </p>
+            <div class="flex justify-end">
+                <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 transition-colors">
+                    Close Preview
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Set Dynamic Copyright Year
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 2. Dark / Light Mode Theme Toggle
+            const htmlElement = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const sunIcon = document.getElementById('theme-icon-sun');
+            const moonIcon = document.getElementById('theme-icon-moon');
+
+            function updateThemeIcons() {
+                if (htmlElement.classList.contains('dark')) {
+                    sunIcon.classList.remove('hidden');
+                    moonIcon.classList.add('hidden');
+                } else {
+                    sunIcon.classList.add('hidden');
+                    moonIcon.classList.remove('hidden');
+                }
+            }
+
+            // Initialize theme from localStorage or default to dark
+            const savedTheme = localStorage.getItem('ishrat-portfolio-theme');
+            if (savedTheme === 'light') {
+                htmlElement.classList.remove('dark');
+            } else {
+                htmlElement.classList.add('dark');
+            }
+            updateThemeIcons();
+
+            themeToggleBtn.addEventListener('click', () => {
+                htmlElement.classList.toggle('dark');
+                const isDark = htmlElement.classList.contains('dark');
+                localStorage.setItem('ishrat-portfolio-theme', isDark ? 'dark' : 'light');
+                updateThemeIcons();
+            });
+
+            // 3. Mobile Navigation Drawer Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 4. Contact Form Validation & Interactive Feedback
+            const contactForm = document.getElementById('contact-form');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+            const nameError = document.getElementById('name-error');
+            const emailError = document.getElementById('email-error');
+            const messageError = document.getElementById('message-error');
+            const formFeedback = document.getElementById('form-feedback');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackText = document.getElementById('feedback-text');
+            const feedbackIcon = document.getElementById('feedback-icon');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                // Validate Name
+                if (nameInput.value.trim().length < 2) {
+                    nameError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    nameError.classList.add('hidden');
+                }
+
+                // Validate Email
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(emailInput.value.trim())) {
+                    emailError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    emailError.classList.add('hidden');
+                }
+
+                // Validate Message
+                if (messageInput.value.trim().length < 10) {
+                    messageError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    messageError.classList.add('hidden');
+                }
+
+                if (!isValid) {
+                    formFeedback.classList.remove('hidden', 'bg-emerald-500/10', 'text-emerald-600', 'dark:text-emerald-400', 'border-emerald-500/30');
+                    formFeedback.classList.add('bg-rose-500/10', 'text-rose-600', 'dark:text-rose-400', 'border', 'border-rose-500/30');
+                    feedbackIcon.className = 'fa-solid fa-circle-exclamation mt-0.5 text-lg';
+                    feedbackTitle.textContent = 'Please check the highlighted fields';
+                    feedbackText.textContent = 'Ensure your name, valid email, and message are filled out properly.';
+                    return;
+                }
+
+                // Success State
+                const senderName = nameInput.value.trim();
+                formFeedback.classList.remove('hidden', 'bg-rose-500/10', 'text-rose-600', 'dark:text-rose-400', 'border-rose-500/30');
+                formFeedback.classList.add('bg-emerald-500/10', 'text-emerald-600', 'dark:text-emerald-400', 'border', 'border-emerald-500/30');
+                feedbackIcon.className = 'fa-solid fa-circle-check mt-0.5 text-lg';
+                feedbackTitle.textContent = `JazakAllah Khair, ${senderName}!`;
+                feedbackText.textContent = 'Your message has been received. Ishrat will get back to you shortly.';
+                
+                contactForm.reset();
+            });
+        });
+
+        // 5. Project Case Study Modal Controls
+        const projectModal = document.getElementById('project-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDescription = document.getElementById('modal-description');
+
+        function openProjectModal(title, description) {
+            modalTitle.textContent = title;
+            modalDescription.textContent = description;
+            projectModal.classList.remove('hidden');
+            projectModal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            projectModal.classList.add('hidden');
+            projectModal.classList.remove('flex');
+        }
+
+        // Close modal when clicking backdrop
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) {
+                closeProjectModal();
+            }
+        });
+    </script>
+</body>
+</html>
